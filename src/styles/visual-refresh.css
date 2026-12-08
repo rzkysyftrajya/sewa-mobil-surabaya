@@ -1,0 +1,156 @@
+/* Visual refresh: warm, confident, and easy to scan across screen sizes. */
+:root {
+  --visual-ink: #211d1a;
+  --visual-paper: #fbf8f4;
+  --visual-orange: #d65b24;
+  --visual-line: rgba(42, 34, 27, 0.1);
+}
+
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--visual-paper);
+  color: var(--visual-ink);
+}
+
+main {
+  overflow: clip;
+}
+
+/* Home hero: turn the existing image into a full-bleed backdrop and give the
+   headline a clear left edge, while keeping the current calls to action. */
+main > section[class*="bg-[#1f1d1c]"] {
+  min-height: min(760px, calc(100svh - 72px)) !important;
+  background: #211d1a !important;
+}
+
+main > section[class*="bg-[#1f1d1c]"] > div:nth-child(2) {
+  position: absolute !important;
+  inset: 0 !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+main > section[class*="bg-[#1f1d1c]"] > div:nth-child(2) img {
+  object-position: center 62% !important;
+  opacity: 0.62 !important;
+}
+
+main > section[class*="bg-[#1f1d1c]"] > div:nth-child(2) > div:first-of-type {
+  background: linear-gradient(90deg, rgba(25, 22, 20, 0.96) 0%, rgba(25, 22, 20, 0.82) 38%, rgba(25, 22, 20, 0.22) 100%) !important;
+}
+
+main > section[class*="bg-[#1f1d1c]"] > div:nth-child(3) {
+  align-items: flex-start !important;
+  max-width: 1280px !important;
+  padding-top: clamp(5rem, 11vw, 8.5rem) !important;
+  padding-bottom: clamp(5rem, 10vw, 8rem) !important;
+  text-align: left !important;
+}
+
+main > section[class*="bg-[#1f1d1c]"] h1 {
+  max-width: 760px;
+  font-size: clamp(3rem, 6.7vw, 6rem) !important;
+  line-height: 0.99 !important;
+  letter-spacing: -0.065em !important;
+  text-wrap: balance;
+}
+
+main > section[class*="bg-[#1f1d1c]"] p {
+  margin-left: 0 !important;
+  max-width: 580px !important;
+  font-size: clamp(1rem, 1.5vw, 1.2rem) !important;
+}
+
+main > section[class*="bg-[#1f1d1c]"] > div:nth-child(3) > div:last-child {
+  justify-content: flex-start !important;
+}
+
+/* Calm down section rhythm and give repeated cards a consistent finish. */
+main > section:not([class*="bg-[#1f1d1c]"]) {
+  scroll-margin-top: 6rem;
+}
+
+main .rounded-2xl.border,
+main .rounded-3xl.bg-card {
+  border-color: var(--visual-line);
+  box-shadow: 0 12px 34px rgba(49, 37, 27, 0.045);
+}
+
+main a.group.rounded-2xl,
+main .group.overflow-hidden.rounded-lg {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+main a.group.rounded-2xl:hover,
+main .group.overflow-hidden.rounded-lg:hover {
+  transform: translateY(-4px);
+  border-color: rgba(214, 91, 36, 0.35);
+  box-shadow: 0 18px 42px rgba(49, 37, 27, 0.11);
+}
+
+main h2 {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+main section.bg-secondary\/30,
+main section.bg-secondary\/45 {
+  background-color: #f3eee8;
+}
+
+main button,
+main a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+main a:focus-visible,
+main button:focus-visible {
+  outline: 3px solid rgba(214, 91, 36, 0.55);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  main > section[class*="bg-[#1f1d1c]"] > div:nth-child(3) {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+}
+
+@media (max-width: 767px) {
+  main > section[class*="bg-[#1f1d1c]"] {
+    min-height: 690px !important;
+  }
+
+  main > section[class*="bg-[#1f1d1c]"] > div:nth-child(2) img {
+    object-position: 62% center !important;
+  }
+
+  main > section[class*="bg-[#1f1d1c]"] > div:nth-child(2) > div:first-of-type {
+    background: linear-gradient(180deg, rgba(25, 22, 20, 0.76) 0%, rgba(25, 22, 20, 0.78) 50%, rgba(25, 22, 20, 0.96) 100%) !important;
+  }
+
+  main > section[class*="bg-[#1f1d1c]"] > div:nth-child(3) {
+    padding-top: 5rem !important;
+    padding-bottom: 4rem !important;
+    text-align: center !important;
+  }
+
+  main > section[class*="bg-[#1f1d1c]"] p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  main > section[class*="bg-[#1f1d1c]"] > div:nth-child(3) > div:last-child {
+    justify-content: center !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main a.group.rounded-2xl,
+  main .group.overflow-hidden.rounded-lg {
+    transition: none;
+  }
+}
